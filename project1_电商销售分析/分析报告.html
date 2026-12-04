@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>项目一 · 电商销售数据分析报告</title>
+<style>
+  :root{--blue:#2563eb;--green:#059669;--amber:#d97706;--ink:#1e293b;--muted:#64748b;--line:#e2e8f0;--bg:#f8fafc}
+  *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;line-height:1.75}
+  .wrap{max-width:1000px;margin:0 auto;padding:32px 20px 80px}
+  header{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;border-radius:16px;padding:32px 36px;box-shadow:0 8px 24px #2563eb22}
+  header h1{margin:0 0 8px;font-size:28px}header p{margin:4px 0;opacity:.9}
+  .tags{margin-top:16px}.tag{display:inline-block;background:#ffffff22;border:1px solid #ffffff55;padding:4px 12px;border-radius:20px;font-size:13px;margin-right:8px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:24px 0}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 2px 8px #00000008}
+  .card .k{font-size:13px;color:var(--muted)}.card .v{font-size:24px;font-weight:700;color:var(--blue);margin-top:4px}.card .s{font-size:12px;color:var(--muted)}
+  h2{font-size:21px;margin:36px 0 14px;padding-left:12px;border-left:4px solid var(--blue)}
+  h3{font-size:16px;margin:22px 0 10px;color:var(--blue)}
+  p{margin:10px 0}section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin:18px 0}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0}th{background:#eff6ff;color:#1e40af;text-align:left}th,td{border:1px solid var(--line);padding:8px 10px}tr:nth-child(even){background:#f8fafc}
+  img{max-width:100%;border:1px solid var(--line);border-radius:8px;display:block;margin:14px auto}
+  .insight{background:#fffbeb;border-left:4px solid var(--amber);padding:12px 16px;border-radius:6px;margin:14px 0}
+  .qa{background:#f0fdf4;border-left:4px solid var(--green);padding:12px 16px;border-radius:6px;margin:12px 0}
+  .qa b{color:#047857}.muted{color:var(--muted);font-size:13px}
+  code{background:#f1f5f9;padding:2px 6px;border-radius:4px;font-size:13px}
+  .step{display:flex;gap:12px;align-items:flex-start;margin:8px 0}.step .n{background:var(--blue);color:#fff;border-radius:50%;width:24px;height:24px;flex:0 0 24px;text-align:center;line-height:24px;font-size:13px}
+</style>
+</head>
+<body><div class="wrap">
+<header>
+  <h1>项目一 · 电商销售数据分析报告</h1>
+  <p>从 6,349 笔订单中回答：卖了多少、什么时候卖得多、谁在买、哪些商品真正赚钱</p>
+  <p class="muted" style="color:#dbeafe">数据区间：2025-12-01 ~ 2026-11-30　|　工具：MySQL + Excel + Python(pandas/matplotlib)</p>
+  <div class="tags"><span class="tag">销售额统计</span><span class="tag">月度趋势</span><span class="tag">销量排名</span><span class="tag">用户消费</span><span class="tag">可视化</span></div>
+</header>
+
+<div class="cards">
+  <div class="card"><div class="k">总销售额</div><div class="v">¥1,072.5万</div><div class="s">已完成订单口径</div></div>
+  <div class="card"><div class="k">已完成订单</div><div class="v">5,493</div><div class="s">客单价 ¥1,952.57</div></div>
+  <div class="card"><div class="k">购买用户</div><div class="v">586 / 600</div><div class="s">复购率 95.6%</div></div>
+  <div class="card"><div class="k">峰值月份</div><div class="v">2026-11</div><div class="s">¥186.6万，是2月的3.9倍</div></div>
+  <div class="card"><div class="k">头部用户贡献</div><div class="v">28.2%</div><div class="s">前10%用户 / 总销售额</div></div>
+</div>
+
+<section>
+  <h2>0. 数据口径（先讲清楚，不然分析结果没有意义）</h2>
+  <p>订单表共 6,349 笔，其中已完成 5,493 笔（86.5%）、已取消 479 笔（7.5%）、退款 377 笔（5.9%）。<b>只统计“已完成”订单</b>——取消和退款没有产生真实收入，混进去会虚高销售额。销售额 = 数量 × 单价 × 折扣，四张表通过 <code>order_id</code> / <code>product_id</code> / <code>user_id</code> 关联。</p>
+  <p class="muted">四张表：users(600) / products(24) / orders(6,349) / order_items(8,874)，模拟数据带固定随机种子，结果可复现。</p>
+</section>
+
+<section>
+  <h2>1. 商品销售额统计</h2>
+  <img src="output/图1_品类销售额.png" alt="各品类销售额柱状图">
+  <table><tr><th>品类</th><th>销售额（元）</th><th>销量（件）</th><th>占比</th></tr>
+  <tr><td>手机数码</td><td>5,635,576</td><td>2,437</td><td>52.5%</td></tr>
+  <tr><td>家用电器</td><td>1,894,995</td><td>2,349</td><td>17.7%</td></tr>
+  <tr><td>服饰鞋包</td><td>1,709,089</td><td>2,395</td><td>15.9%</td></tr>
+  <tr><td>家居日用</td><td>706,801</td><td>2,416</td><td>6.6%</td></tr>
+  <tr><td>美妆个护</td><td>517,580</td><td>2,213</td><td>4.8%</td></tr>
+  <tr><td>食品生鲜</td><td>261,435</td><td>2,314</td><td>2.4%</td></tr></table>
+  <div class="insight"><b>业务解读：</b>手机数码用 <b>17% 的销量贡献了 52.5% 的销售额</b>，是典型的高客单价品类；食品生鲜销量与家居日用几乎持平（2,314 vs 2,416 件），销售额却只有它的 37%。品类结构健康度不能只看销量，必须同时看金额和毛利。</div>
+</section>
+
+<section>
+  <h2>2. 月度销售趋势</h2>
+  <img src="output/图2_月度销售趋势.png" alt="月度销售额与订单量趋势">
+  <table><tr><th>月份</th><th>销售额</th><th>订单数</th><th>环比</th></tr>
+  <tr><td>2026-02</td><td>474,611</td><td>205</td><td>-22.3%</td></tr>
+  <tr><td>2026-06</td><td>1,206,807</td><td>609</td><td>+44.1%</td></tr>
+  <tr><td>2026-07</td><td>720,782</td><td>425</td><td>-40.3%</td></tr>
+  <tr><td>2026-10</td><td>1,233,232</td><td>576</td><td>+36.2%</td></tr>
+  <tr><td>2026-11</td><td>1,866,282</td><td>943</td><td>+51.3%</td></tr></table>
+  <div class="insight"><b>业务解读：</b>峰值 11 月（双11，186.6 万）是谷值 2 月（春节，47.5 万）的 <b>3.93 倍</b>。6 月 618 同样明显（120.7 万），7 月环比 -40.3% 是大促后的需求透支。运营含义：大促前备货要按 3—4 倍平日峰值准备，大促后一周要安排回流优惠券，否则 7 月这种回落会更难看。</div>
+</section>
+
+<section>
+  <h2>3. 商品销量排名</h2>
+  <img src="output/图3_商品销量TOP10.png" alt="商品销量TOP10">
+  <table><tr><th>排名</th><th>商品</th><th>销量</th><th>销售额</th></tr>
+  <tr><td>1</td><td>手机数码-充电宝-04</td><td>631</td><td>163,306</td></tr>
+  <tr><td>2</td><td>服饰鞋包-双肩包-11</td><td>627</td><td>289,381</td></tr>
+  <tr><td>7</td><td>手机数码-智能手机-01</td><td>615</td><td>4,855,712</td></tr>
+  <tr><td>10</td><td>家用电器-扫地机器人-06</td><td>598</td><td>1,155,454</td></tr></table>
+  <div class="insight"><b>最有价值的发现：</b>销量第一是充电宝（631 件），但它只贡献 16.3 万元；智能手机销量排第 7（615 件），销售额却高达 485.6 万元。<b>“销量榜”和“销售额榜”讲的是两个故事</b>——前者代表引流款/流量入口，后者代表利润款。面试时把这个对比讲出来，说明你不是只会跑 GROUP BY，而是懂业务。</div>
+</section>
+
+<section>
+  <h2>4. 用户消费分析</h2>
+  <img src="output/图4_用户消费分布.png" alt="用户消费金额分布">
+  <table><tr><th>指标</th><th>数值</th><th>含义</th></tr>
+  <tr><td>购买用户数</td><td>586 / 600</td><td>渗透率 97.7%</td></tr>
+  <tr><td>人均消费 / 中位数</td><td>¥18,303 / ¥14,677</td><td>均值被高价值用户拉高，右偏分布</td></tr>
+  <tr><td>P90 消费</td><td>¥40,619</td><td>前 10% 门槛约为中位数的 2.8 倍</td></tr>
+  <tr><td>复购率</td><td>95.6%</td><td>12 个月观察窗口下的结果</td></tr>
+  <tr><td>头部 10% 用户贡献</td><td>28.2%</td><td>符合二八现象的雏形</td></tr></table>
+  <div class="insight"><b>业务解读：</b>消费金额呈明显右偏，<b>用中位数而不是均值描述典型用户</b>更准确。头部 10% 用户贡献 28.2% 销售额，是高价值客户运营的优先对象。注意：95.6% 的复购率是因为观察窗口长达 12 个月；真实业务要按 30 天 / 90 天窗口重新定义，否则会高估用户忠诚度。</div>
+</section>
+
+<section>
+  <h2>5. 渠道与订单质量</h2>
+  <img src="output/图5_渠道与订单状态.png" alt="渠道分布与订单状态">
+  <p>APP 3,762 笔（59.3%）、小程序 1,958 笔（30.8%）、网页 629 笔（9.9%）。取消率 7.5%、退款率 5.9%，合计约 13.4% 的订单未形成有效收入——这个比例在做销售额预测时应当作为损耗系数考虑。</p>
+</section>
+
+<section>
+  <h2>6. 面试怎么讲这个项目（照着说就行）</h2>
+  <div class="qa"><b>Q：你为什么只统计已完成订单？</b><br>A：取消和退款没有产生实际收入，混进去会虚高 GMV。我先做了订单状态分布（86.5% / 7.5% / 5.9%），再确定口径，并用 SQL 和 Python 两套方法交叉验证总额一致。</div>
+  <div class="qa"><b>Q：销量榜第一和销售额榜第一为什么不是同一个商品？</b><br>A：因为客单价不同。充电宝销量第一但单价低，只贡献 16.3 万；智能手机销量第 7，单价高，贡献 485.6 万。这说明销量反映流量，销售额反映收入结构，运营时要分清引流款和利润款。</div>
+  <div class="qa"><b>Q：复购率 95.6% 是不是太高了？</b><br>A：这是 12 个月累计窗口的结果，不能当作 30 天复购率。真实业务要固定观察窗口，并排除刚注册的用户，否则结论会失真。我在报告里专门标注了这个口径限制。</div>
+  <div class="qa"><b>Q：你怎么保证结果准确？</b><br>A：三步：①先看数据质量（折扣范围、订单无明细、下单早于注册）；②SQL 和 Python 双路计算核对总额；③所有图表都标注口径和单位。</div>
+</section>
+
+<section>
+  <h2>7. 自己动手复现</h2>
+  <div class="step"><span class="n">1</span><div><code>cd project1_电商销售分析/python</code> → <code>python 01_生成数据.py</code>（生成 CSV + SQLite）</div></div>
+  <div class="step"><span class="n">2</span><div><code>python 02_分析.py</code>（五项任务 + 5 张图 + 结果 CSV）</div></div>
+  <div class="step"><span class="n">3</span><div><code>python 03_生成Excel.py</code>（生成含公式和原生图表的 xlsx）</div></div>
+  <div class="step"><span class="n">4</span><div>装了 MySQL 的话：先改 <code>sql/01_建表与导入.sql</code> 里的路径，再按顺序执行两个 SQL 文件，核对结果是否和 Python 一致。</div></div>
+  <p class="muted">简历写法示例：电商销售数据分析（个人项目）｜MySQL + Python + Excel｜完成 6349 笔订单的口径校验、品类/时序/用户消费分析，输出 5 张可视化图表与分析报告；识别“销量榜与销售额榜错位”并提出品类运营建议。</p>
+</section>
+</div></body></html>

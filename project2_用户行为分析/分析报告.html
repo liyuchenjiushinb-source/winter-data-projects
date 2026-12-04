@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>项目二 · 用户行为分析报告</title>
+<style>
+  :root{--purple:#7c3aed;--green:#059669;--amber:#d97706;--ink:#1e293b;--muted:#64748b;--line:#e2e8f0;--bg:#f8fafc}
+  *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;line-height:1.75}
+  .wrap{max-width:1000px;margin:0 auto;padding:32px 20px 80px}
+  header{background:linear-gradient(135deg,#4c1d95,#7c3aed);color:#fff;border-radius:16px;padding:32px 36px;box-shadow:0 8px 24px #7c3aed22}
+  header h1{margin:0 0 8px;font-size:28px}header p{margin:4px 0;opacity:.9}
+  .tags{margin-top:16px}.tag{display:inline-block;background:#ffffff22;border:1px solid #ffffff55;padding:4px 12px;border-radius:20px;font-size:13px;margin-right:8px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:24px 0}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 2px 8px #00000008}
+  .card .k{font-size:13px;color:var(--muted)}.card .v{font-size:24px;font-weight:700;color:var(--purple);margin-top:4px}.card .s{font-size:12px;color:var(--muted)}
+  h2{font-size:21px;margin:36px 0 14px;padding-left:12px;border-left:4px solid var(--purple)}
+  section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin:18px 0}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0}th{background:#f5f3ff;color:#5b21b6;text-align:left}th,td{border:1px solid var(--line);padding:8px 10px}tr:nth-child(even){background:#f8fafc}
+  img{max-width:100%;border:1px solid var(--line);border-radius:8px;display:block;margin:14px auto}
+  .insight{background:#fffbeb;border-left:4px solid var(--amber);padding:12px 16px;border-radius:6px;margin:14px 0}
+  .qa{background:#ecfdf5;border-left:4px solid var(--green);padding:12px 16px;border-radius:6px;margin:12px 0}
+  .qa b{color:#047857}.warn{background:#fef2f2;border-left:4px solid #dc2626;padding:12px 16px;border-radius:6px;margin:14px 0}
+  .muted{color:var(--muted);font-size:13px}code{background:#f1f5f9;padding:2px 6px;border-radius:4px;font-size:13px}
+  .step{display:flex;gap:12px;align-items:flex-start;margin:8px 0}.step .n{background:var(--purple);color:#fff;border-radius:50%;width:24px;height:24px;flex:0 0 24px;text-align:center;line-height:24px;font-size:13px}
+</style>
+</head>
+<body><div class="wrap">
+<header>
+  <h1>项目二 · 用户行为分析报告</h1>
+  <p>从 48,962 条埋点事件中回答：用户有多活跃、何时流失、转化卡在哪一步</p>
+  <p class="muted" style="color:#ddd6fe">数据区间：2026-01-01 ~ 2026-11-30　|　工具：SQL + Python(Pandas) + 可视化</p>
+  <div class="tags"><span class="tag">活跃度</span><span class="tag">新老用户</span><span class="tag">留存队列</span><span class="tag">转化漏斗</span><span class="tag">业务含义</span></div>
+</header>
+
+<div class="cards">
+  <div class="card"><div class="k">日均 DAU</div><div class="v">31.6</div><div class="s">近30日 48.8，峰值 60</div></div>
+  <div class="card"><div class="k">DAU/MAU 粘性</div><div class="v">12.3%</div><div class="s">典型低频产品特征</div></div>
+  <div class="card"><div class="k">D1 / D30 留存</div><div class="v">61.1% / 19.7%</div><div class="s">30天衰减 41.4 个百分点</div></div>
+  <div class="card"><div class="k">会话级支付转化</div><div class="v">11.5%</div><div class="s">用户级口径高达 89.7%</div></div>
+  <div class="card"><div class="k">事件高峰</div><div class="v">22 点</div><div class="s">3,146 条事件</div></div>
+</div>
+
+<section>
+  <h2>0. 数据口径</h2>
+  <p>500 名注册用户、48,962 条事件（login / view_product / add_to_cart / checkout / purchase）。用户注册时间铺满 2026 年 1—11 月，因此可以按月建立<b>注册队列（cohort）</b>看留存。以下分析 hardest 的一点是：区分“用户级”和“会话级”口径——这会直接改变转化结论。</p>
+</section>
+
+<section>
+  <h2>1. 用户活跃度分析</h2>
+  <img src="output/图1_DAU趋势.png" alt="DAU趋势图">
+  <table><tr><th>指标</th><th>数值</th><th>怎么读</th></tr>
+  <tr><td>日均 DAU / 平均值</td><td>31.6 人</td><td>近 30 日升到 48.8，说明新注册用户在累积</td></tr>
+  <tr><td>平均 WAU / MAU</td><td>132.5 / 255.8 人</td><td>月活约为周活的 1.9 倍</td></tr>
+  <tr><td>DAU/MAU 粘性</td><td>12.3%</td><td>用户平均每月只来几天，属于低频工具型</td></tr>
+  <tr><td>人均活跃天数</td><td>21.2 天</td><td>注册后 11 个月里累计活跃约 21 天</td></tr>
+  <tr><td>活跃日人均事件</td><td>4.6 条</td><td>来一次通常浏览 1—5 个商品</td></tr></table>
+  <div class="insight"><b>业务解读：</b>DAU/MAU 只有 12.3%，意味着“月活用户里每天只有约 1/8 会回来”。这类产品靠推送拉回访比靠拉新更有效；而 22 点是事件高峰，推送窗口应选在 20—22 点，而不是上午。</div>
+</section>
+
+<section>
+  <h2>2. 新老用户分析</h2>
+  <img src="output/图5_生命周期活跃曲线.png" alt="注册后生命周期活跃曲线">
+  <table><tr><th>阶段</th><th>活跃用户</th><th>事件数</th><th>人均事件</th><th>人均活跃天数</th></tr>
+  <tr><td>新用户（注册 30 天内）</td><td>497</td><td>23,122（47.2%）</td><td>46.5</td><td>10.0</td></tr>
+  <tr><td>老用户（注册 30 天以上）</td><td>449</td><td>25,840（52.8%）</td><td>57.6</td><td>12.4</td></tr></table>
+  <div class="insight"><b>业务解读：</b>新用户占总事件 47.2%，几乎和老用户平分，但老用户<b>人均事件高 24%、人均活跃天数多 2.4 天</b>——留下来的人价值明显更高。运营重点应该是注册后前 30 天的激活：这段时间没建立习惯的用户，后面基本不会再回来。每月新增注册稳定在 39—58 人，8 月最高（58 人）。</div>
+</section>
+
+<section>
+  <h2>3. 用户留存分析（本项目核心）</h2>
+  <img src="output/图2_留存队列.png" alt="按注册月留存队列">
+  <table><tr><th>留存指标</th><th>平均</th><th>2026-01 队列</th></tr>
+  <tr><td>D1 留存</td><td>61.1%</td><td>61.1%</td></tr>
+  <tr><td>D7 留存</td><td>45.1%</td><td>48.1%</td></tr>
+  <tr><td>D14 留存</td><td>30.8%</td><td>35.2%</td></tr>
+  <tr><td>D30 留存</td><td>19.7%</td><td>13.0%</td></tr></table>
+  <div class="insight"><b>业务解读：</b>留存从 D1 的 61.1% 掉到 D30 的 19.7%，<b>30 天流失 41.4 个百分点</b>，且衰减主要发生在前 14 天（D1→D14 已掉 30 个点）。这意味着新手引导和首次价值体验必须压缩在<b>注册后 14 天内</b>完成，拖到第 3 周再挽回成本会高很多。</div>
+  <div class="warn"><b>队列成熟度陷阱（面试加分点）：</b>2026-11 队列的 D30 留存显示为 null，因为这些用户注册还不到 30 天，根本观察不到。如果把未成熟队列的“0”算进去，整体留存会被严重低估。正确做法是只统计已覆盖观察窗口的用户，并在报告里标出样本量。</div>
+</section>
+
+<section>
+  <h2>4. 用户行为统计与转化漏斗</h2>
+  <img src="output/图3_漏斗与时段.png" alt="用户级与会话级漏斗对比">
+  <img src="output/图4_事件构成.png" alt="事件类型构成">
+  <table><tr><th>口径</th><th>浏览</th><th>加购</th><th>结算</th><th>支付</th><th>整体转化</th></tr>
+  <tr><td>用户级（去重用户，跨天累计）</td><td>497</td><td>492</td><td>471</td><td>446</td><td>89.7%</td></tr>
+  <tr><td>会话级（同一次会话内）</td><td>10,542</td><td>3,893</td><td>1,971</td><td>1,216</td><td><b>11.5%</b></td></tr></table>
+  <div class="insight"><b>这是整个项目最值得讲的一句话：</b>用户级漏斗看起来 89.7% 的人都付款了，但那是因为用户跨 21 个会话、多次尝试后总会走到支付；<b>会话级漏斗才是真实的单次转化——只有 11.5%</b>。主要流失在“浏览 → 加购”这一步（仅 36.9%），加购之后转化尚可（50.6% → 61.7%）。业务含义：商品详情页/推荐精准度是瓶颈，不是支付流程。</div>
+  <p>事件构成：浏览商品 31,340（64.0%）、登录 10,542（21.5%）、加购 3,893（8.0%）、结算 1,971（4.0%）、支付 1,216（2.5%）。设备分布：Android 48.8%、iOS 43.3%、Web 7.9%。</p>
+</section>
+
+<section>
+  <h2>5. 面试怎么讲这个项目（照着说就行）</h2>
+  <div class="qa"><b>Q：留存为什么按注册月份做队列，而不是按自然月统计活跃用户？</b><br>A：按自然月会被当月新增用户稀释，看不出同一批人的衰减。注册队列固定了人群，再按 D1/D7/D14/D30 观察同一批人的回访比例，才能真实衡量产品留存能力。</div>
+  <div class="qa"><b>Q：D30 留存为什么有的月份是空的？</b><br>A：队列观察窗口不成熟。11 月注册的用户到统计截止日还不到 30 天，算不出 D30。我过滤掉了这部分样本并在结果里标出样本量，避免把“观察不到”误当成“没留存”。</div>
+  <div class="qa"><b>Q：用户级漏斗 89.7%，会话级 11.5%，哪个对？</b><br>A：都对，但回答的问题不同。用户级回答“这个用户最终有没有买过”，会话级回答“一次访问有多大概率成交”。评估页面转化应该用会话级；89.7% 说明用户跨多次访问会完成购买，但不能掩盖单次转化只有 11.5% 的事实。</div>
+  <div class="qa"><b>Q：你会给业务方什么建议？</b><br>A：三条：①把新用户激活动作前置到注册后 14 天内；②优化商品详情页和推荐，因为浏览→加购流失最大（仅 36.9%）；③推送放在 20—22 点高峰，而不是上午。</div>
+</section>
+
+<section>
+  <h2>6. 自己动手复现</h2>
+  <div class="step"><span class="n">1</span><div><code>cd project2_用户行为分析/python</code> → <code>python 01_生成数据.py</code>（生成 48,962 条事件 + SQLite）</div></div>
+  <div class="step"><span class="n">2</span><div><code>python 02_分析.py</code>（五项任务 + 5 张图 + 结果 CSV）</div></div>
+  <div class="step"><span class="n">3</span><div>MySQL 用户：修改 <code>sql/01_建表与导入.sql</code> 的路径，再执行 <code>sql/02_分析查询.sql</code>，核对留存和漏斗数字。</div></div>
+  <p class="muted">简历写法示例：用户行为分析（个人项目）｜SQL + Pandas｜基于 48,962 条埋点事件完成活跃度、新老用户、D1-D30 留存队列与转化漏斗分析；识别“用户级漏斗 89.7% vs 会话级 11.5%”的口径陷阱，定位浏览→加购为主要流失环节并提出运营建议。</p>
+</section>
+</div></body></html>
