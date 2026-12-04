@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数据分析实战项目集 · Winter Data Projects</title>
+<style>
+  :root{--blue:#2563eb;--purple:#7c3aed;--ink:#1e293b;--muted:#64748b;--line:#e2e8f0;--bg:#f8fafc}
+  *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;line-height:1.7}
+  .wrap{max-width:900px;margin:0 auto;padding:48px 20px 80px}
+  header{text-align:center;margin-bottom:36px}
+  header h1{font-size:32px;margin:0 0 10px}
+  header p{color:var(--muted);margin:6px 0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+  .item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:0 4px 14px #0000000a;transition:transform .15s,box-shadow .15s}
+  .item:hover{transform:translateY(-3px);box-shadow:0 10px 24px #00000018}
+  .item .badge{display:inline-block;font-size:12px;padding:3px 10px;border-radius:20px;color:#fff;margin-bottom:12px}
+  .b1{background:var(--blue)}.b2{background:var(--purple)}
+  .item h2{font-size:20px;margin:0 0 8px}
+  .item ul{padding-left:18px;color:var(--muted);font-size:14px}
+  .item .meta{font-size:13px;color:var(--muted);margin:12px 0}
+  a.btn{display:inline-block;margin-top:8px;margin-right:8px;padding:8px 16px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:600}
+  .primary{background:var(--blue);color:#fff}.secondary{background:#f1f5f9;color:var(--blue)}
+  .tip{margin-top:34px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 22px;font-size:14px;color:var(--muted)}
+  .tip b{color:var(--ink)}
+  code{background:#f1f5f9;padding:2px 6px;border-radius:4px}
+</style>
+</head>
+<body><div class="wrap">
+<header>
+  <h1>数据分析实战项目集</h1>
+  <p>两个完整可复现的分析项目：从数据生成、SQL/Python 分析到可视化与业务解读</p>
+  <p>河北科技工程职业技术大学 · 大数据工程 · 2028 届　|　个人练习项目（模拟数据）</p>
+</header>
+
+<div class="grid">
+  <div class="item">
+    <span class="badge b1">项目一</span>
+    <h2>电商销售数据分析</h2>
+    <div class="meta">MySQL · Excel · Python　|　6,349 笔订单 / 8,874 条明细</div>
+    <ul>
+      <li>商品销售额统计与品类结构</li>
+      <li>月度趋势（大促季节性分析）</li>
+      <li>商品销量排名与客单价对比</li>
+      <li>用户消费分层与复购分析</li>
+      <li>5 张可视化图表 + Excel 透视表练习簿</li>
+    </ul>
+    <a class="btn primary" href="project1_电商销售分析/分析报告.html">查看分析报告</a>
+    <a class="btn secondary" href="https://github.com/liyuchenjiushinb-source" target="_blank">GitHub</a>
+  </div>
+
+  <div class="item">
+    <span class="badge b2">项目二</span>
+    <h2>用户行为分析</h2>
+    <div class="meta">SQL · Python(Pandas)　|　500 用户 / 48,962 条事件</div>
+    <ul>
+      <li>DAU / WAU / MAU 与产品粘性</li>
+      <li>新老用户价值对比</li>
+      <li>D1—D30 留存队列（含成熟度陷阱）</li>
+      <li>用户级 vs 会话级转化漏斗</li>
+      <li>5 张可视化图表 + 业务含义解读</li>
+    </ul>
+    <a class="btn primary" href="project2_用户行为分析/分析报告.html">查看分析报告</a>
+    <a class="btn secondary" href="https://github.com/liyuchenjiushinb-source" target="_blank">GitHub</a>
+  </div>
+</div>
+
+<div class="tip">
+  <b>关于数据：</b>两个项目均使用固定随机种子生成的模拟数据，业务规律（大促峰值、留存衰减、漏斗流失）为模拟设定，因此属于<b>个人练习项目</b>，不是企业实习经历。<br>
+  <b>复现方式：</b>进入任一项目的 <code>python/</code> 目录，依次运行 <code>01_生成数据.py</code> 和 <code>02_分析.py</code>；依赖 <code>pandas matplotlib openpyxl</code>。SQL 脚本按 MySQL 8 语法编写，改路径后可导入复现。
+</div>
+</div></body></html>
