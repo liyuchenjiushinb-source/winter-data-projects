@@ -1,0 +1,14 @@
+﻿变量,类型,IV,分箱数
+late_30_59,类别,0.482,7
+debt_ratio,连续,0.4059,5
+revolving_utilization,连续,0.2628,6
+loan_type,类别,0.095,4
+occupation,类别,0.039,5
+dependents,类别,0.027,6
+monthly_income,连续,0.0246,5
+credit_limit,连续,0.021,5
+age,连续,0.0188,6
+real_estate_loans,类别,0.0158,2
+loan_balance,连续,0.0106,5
+account_age_months,连续,0.0073,5
+city,类别,0.0052,6

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>数据分析实战项目集 · Winter Data Projects</title>
 <style>
-  :root{--blue:#2563eb;--purple:#7c3aed;--ink:#1e293b;--muted:#64748b;--line:#e2e8f0;--bg:#f8fafc}
+  :root{--blue:#2563eb;--purple:#7c3aed;--teal:#0f766e;--ink:#1e293b;--muted:#64748b;--line:#e2e8f0;--bg:#f8fafc}
   *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;line-height:1.7}
   .wrap{max-width:900px;margin:0 auto;padding:48px 20px 80px}
   header{text-align:center;margin-bottom:36px}
@@ -15,7 +15,7 @@
   .item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:0 4px 14px #0000000a;transition:transform .15s,box-shadow .15s}
   .item:hover{transform:translateY(-3px);box-shadow:0 10px 24px #00000018}
   .item .badge{display:inline-block;font-size:12px;padding:3px 10px;border-radius:20px;color:#fff;margin-bottom:12px}
-  .b1{background:var(--blue)}.b2{background:var(--purple)}
+  .b1{background:var(--blue)}.b2{background:var(--purple)}.b3{background:var(--teal)}
   .item h2{font-size:20px;margin:0 0 8px}
   .item ul{padding-left:18px;color:var(--muted);font-size:14px}
   .item .meta{font-size:13px;color:var(--muted);margin:12px 0}
@@ -29,7 +29,7 @@
 <body><div class="wrap">
 <header>
   <h1>数据分析实战项目集</h1>
-  <p>两个完整可复现的分析项目：从数据生成、SQL/Python 分析到可视化与业务解读</p>
+  <p>三个完整可复现的分析项目：从数据生成、SQL/Python 分析到可视化与业务解读</p>
   <p>河北科技工程职业技术大学 · 大数据工程 · 2028 届　|　个人练习项目（模拟数据）</p>
 </header>
 
@@ -63,10 +63,25 @@
     <a class="btn primary" href="project2_用户行为分析/分析报告.html">查看分析报告</a>
     <a class="btn secondary" href="https://github.com/liyuchenjiushinb-source" target="_blank">GitHub</a>
   </div>
+
+  <div class="item">
+    <span class="badge b3">项目三</span>
+    <h2>银行零售信贷风险分析</h2>
+    <div class="meta">MySQL · Python(numpy) · Excel　|　15,000 户零售信贷客户</div>
+    <ul>
+      <li>WOE 分箱 + IV 变量筛选（3 个强变量）</li>
+      <li>逻辑回归评分卡：AUC 0.750 / KS 0.40</li>
+      <li>A—E 五档分层：20% 客户贡献 52.9% 坏账</li>
+      <li>负债率 65%、使用率 85% 两条风险红线</li>
+      <li>标签泄漏对照实验 + 6 张可视化图表</li>
+    </ul>
+    <a class="btn primary" href="project3_银行信贷风险分析/分析报告.html">查看分析报告</a>
+    <a class="btn secondary" href="https://github.com/liyuchenjiushinb-source" target="_blank">GitHub</a>
+  </div>
 </div>
 
 <div class="tip">
-  <b>关于数据：</b>两个项目均使用固定随机种子生成的模拟数据，业务规律（大促峰值、留存衰减、漏斗流失）为模拟设定，因此属于<b>个人练习项目</b>，不是企业实习经历。<br>
-  <b>复现方式：</b>进入任一项目的 <code>python/</code> 目录，依次运行 <code>01_生成数据.py</code> 和 <code>02_分析.py</code>；依赖 <code>pandas matplotlib openpyxl</code>。SQL 脚本按 MySQL 8 语法编写，改路径后可导入复现。
+  <b>关于数据：</b>三个项目均使用固定随机种子生成的模拟数据，业务规律（大促峰值、留存衰减、漏斗流失、信贷风险阈值与账龄曲线）为模拟设定，因此属于<b>个人练习项目</b>，不是企业实习经历。<br>
+  <b>复现方式：</b>进入任一项目的 <code>python/</code> 目录，依次运行 <code>01_生成数据.py</code> 和 <code>02_分析.py</code>；项目一、项目三还有 <code>03_生成Excel.py</code>。依赖 <code>pandas numpy matplotlib openpyxl</code>。SQL 脚本按 MySQL 8 语法编写，改路径后可导入复现。
 </div>
 </div></body></html>
